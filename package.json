@@ -1,0 +1,22 @@
+{
+  "name": "miac-tcl-homey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial TCL Home aircon app for Homey Pro",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/protocol.test.js test/pairing.test.js test/controller.test.js test/device.test.js",
+    "validate": "node scripts/build.js app validate",
+    "build": "node scripts/build.js",
+    "homey": "node scripts/build.js",
+    "assets": "node scripts/assets.js"
+  },
+  "devDependencies": {
+    "homey": "4.6.4",
+    "node": "^24.24.0",
+    "sharp": "0.34.5"
+  }
+}

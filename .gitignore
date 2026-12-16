@@ -1,0 +1,11 @@
+node_modules/
+.homeybuild/
+.homeycache/
+.tools/
+dist/
+coverage/
+*.log
+.env
+.env.*
+userdata/
+local.*

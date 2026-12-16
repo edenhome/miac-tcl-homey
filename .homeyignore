@@ -1,0 +1,10 @@
+node_modules/
+.git/
+.github/
+.tools/
+dist/
+test/
+scripts/
+*.log
+*.code-workspace
+package-lock.json
