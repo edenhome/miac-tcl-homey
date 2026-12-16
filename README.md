@@ -2,7 +2,7 @@
 
 An independent Homey SDK v3 app for TCL Home air conditioners. Sign in once during pairing, see the account's supported aircons, and select one or several to add. The app uses the TCL Home cloud protocol, with no MQTT broker or device IP configuration.
 
-**Community version 0.1.3.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. Installation and driver startup have been verified on a real Self-Hosted Server running Homey 13.5.5. Following the endpoint-format fix, the user confirmed that all account aircons appeared, devices were added, and operation was working. It has not been approved or published in the Homey App Store.
+**Community version 0.1.3.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. Installation and driver startup have been verified on a real Self-Hosted Server running Homey 13.5.5. Following the endpoint-format fix, the user confirmed that all account aircons appeared, devices were added, and operation was working. Version 0.1.3 was submitted to Athom for App Store certification on 16 December 2026, with automatic publication after approval. It is awaiting review and is not yet a public live release.
 
 ## Pairing
 
@@ -66,4 +66,4 @@ This is a community project with no affiliation with TCL or Athom. Vendor cloud 
 
 ## App Store publication
 
-Store display name: **TCL Home Aircon**. The stable app ID remains com.miac.tclhome, preserving existing installations and devices. Version 0.1.3 includes the plain-text store listing in README.txt and store artwork. Publication requires Athom certification before public availability. See PRIVACY.md for credential handling and ASSETS.md for image attribution.
+Store display name: **TCL Home Aircon**. The stable app ID remains com.miac.tclhome, preserving existing installations and devices. Version 0.1.3 includes the plain-text store listing in README.txt and store artwork. The submission is awaiting Athom certification, with automatic publication enabled after approval. Developer: Soeren Holm. See PRIVACY.md for credential handling and ASSETS.md for image attribution.
