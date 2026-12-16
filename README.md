@@ -1,13 +1,13 @@
-# MIAC TCL Home for Homey Pro
+# TCL Home Aircon for Homey Pro
 
 An independent Homey SDK v3 app for TCL Home air conditioners. Sign in once during pairing, see the account's supported aircons, and select one or several to add. The app uses the TCL Home cloud protocol, with no MQTT broker or device IP configuration.
 
-**Experimental version 0.1.1.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. Installation and driver startup have been verified on a real Self-Hosted Server running Homey 13.5.5. Following the endpoint-format fix, the user confirmed that all account aircons appeared, devices were added, and operation was working. It has not been approved or published in the Homey App Store.
+**Community version 0.1.2.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. Installation and driver startup have been verified on a real Self-Hosted Server running Homey 13.5.5. Following the endpoint-format fix, the user confirmed that all account aircons appeared, devices were added, and operation was working. It has not been approved or published in the Homey App Store.
 
 ## Pairing
 
 1. Install the development app on your Homey using the Homey CLI.
-2. In Homey choose **Add device → MIAC TCL Home → TCL Home Aircon**.
+2. In Homey choose **Add device → TCL Home Aircon → TCL Home Aircon**.
 3. Enter the same email and password used for TCL Home. OTP-only sign-in is not implemented; configure password login in TCL Home first.
 4. Select the aircons you want to add from the list. Multiple selections are supported. Already paired aircons are excluded; offline aircons can still be selected.
 5. Homey creates a separate device for each selection. No manual device IDs are required.
@@ -63,3 +63,7 @@ The tests use synthetic fixtures and a narrow mocked Homey SDK adapter; they nev
 The protocol was ported from the [MIAC Ignition TCL driver](https://github.com/edenhome/miac-tcl-ignition-driver), whose real-device connection and reads were validated separately. Homey installation and app/driver startup were subsequently verified on Self-Hosted Server 13.5.5 using a direct VPN/LAN connection. On 16 December 2026, the user confirmed successful account discovery, device pairing and operation with version 0.1.1. Restart/reconnect, detailed write-confirmation behavior and a multi-device soak test remain to be checked explicitly.
 
 This is a community project with no affiliation with TCL or Athom. Vendor cloud interfaces are undocumented and can change. MIT licensed; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## App Store publication
+
+Store display name: **TCL Home Aircon**. The stable app ID remains com.miac.tclhome, preserving existing installations and devices. Version 0.1.2 includes the plain-text store listing in README.txt and store artwork. Publication requires Athom certification before public availability. See PRIVACY.md for credential handling and ASSETS.md for image attribution.

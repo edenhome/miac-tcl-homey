@@ -8,3 +8,7 @@ scripts/
 *.log
 *.code-workspace
 package-lock.json
+env.json
+.env
+.env.*
+assets/source/
