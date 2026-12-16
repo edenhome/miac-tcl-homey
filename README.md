@@ -2,7 +2,7 @@
 
 An independent Homey SDK v3 app for TCL Home air conditioners. Sign in once during pairing, see the account's supported aircons, and select one or several to add. The app uses the TCL Home cloud protocol, with no MQTT broker or device IP configuration.
 
-**Experimental version 0.1.0.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 27 automated tests. It has been installed on a real Self-Hosted Server running Homey 13.5.5; the app reports running, enabled and not crashed, with its aircon driver registered. Actual TCL pairing and device control on Homey remain untested. It has not been approved or published in the Homey App Store.
+**Experimental version 0.1.1.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. It has been installed on a real Self-Hosted Server running Homey 13.5.5; the app reports running, enabled and not crashed, with its aircon driver registered. Actual TCL pairing and device control on Homey remain under validation. It has not been approved or published in the Homey App Store.
 
 ## Pairing
 

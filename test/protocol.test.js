@@ -74,6 +74,21 @@ test('untrusted service hosts and credential-bearing URLs are rejected', () => {
   assert.throws(() => iotUrl('https://sample.iot.us-east-1.amazonaws.com', 'ap-southeast-1'));
   assert.throws(() => iotUrl('http://sample.iot.ap-southeast-1.amazonaws.com', 'ap-southeast-1'));
 });
+test('secure MQTT endpoint formats normalize to the AWS HTTPS data API', async () => {
+  const host = 'sample-ats.iot.ap-southeast-1.amazonaws.com';
+  for (const endpoint of [host, `${host}:8883`, `https://${host}`, `https://${host}:8883`, `mqtts://${host}:8883`, `ssl://${host}:8883`, `wss://${host}/mqtt`, `  ${host}  `]) {
+    assert.equal(iotUrl(endpoint, 'ap-southeast-1'), `https://${host}`);
+    const cloud = new FakeCloud(); cloud.mqttEndpoint = endpoint;
+    assert.equal((await cloud.client().read('test-alpha')).setpoint, 25);
+  }
+});
+test('MQTT normalization preserves hostname, region, userinfo and port restrictions', () => {
+  const host = 'sample-ats.iot.ap-southeast-1.amazonaws.com';
+  for (const endpoint of [`mqtt://${host}:1883`, `ws://${host}/mqtt`, `https://${host}:8443`, `ssl://user:pass@${host}:8883`, 'mqtts://evil.invalid:8883', 'mqtts://sample-ats.iot.us-east-1.amazonaws.com:8883', '', null]) {
+    assert.throws(() => iotUrl(endpoint, 'ap-southeast-1'));
+  }
+  assert.throws(() => iotUrl(host, 'ap-southeast-1|evil'));
+});
 test('closed sessions cannot perform more network calls', async () => {
   const cloud = new FakeCloud(); const client = cloud.client(); client.close();
   await assert.rejects(client.listDevices(), /closed/); assert.equal(cloud.logins, 0);

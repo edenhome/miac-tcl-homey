@@ -4,6 +4,7 @@ const jwt = value => `header.${Buffer.from(JSON.stringify(value)).toString('base
 class FakeCloud {
   now = Date.parse('2026-01-02T03:04:05Z'); logins = 0; refreshes = 0; catalogs = 0; writes = [];
   rejectLogin = false; rejectWrites = false; applyWrites = true; online = true; getAuthFailures = 0;
+  mqttEndpoint = 'sample-ats.iot.ap-southeast-1.amazonaws.com';
   items = [
     { deviceId: 'test-alpha', nickName: 'Test A', deviceName: 'Split AC', isOnline: 1 },
     { device_id: 'test-bravo', nick_name: 'Test B', device_name: 'Split AC', is_online: 0 },
@@ -21,7 +22,7 @@ class FakeCloud {
     if (url.pathname.endsWith('cloud_url_get')) return this.data({ cloud_url: 'https://cloud.tcljd.com', device_url: 'https://devices.tcljd.com', cloud_region: 'ap-southeast-1' });
     if (url.pathname.endsWith('refresh_tokens')) {
       this.refreshes++;
-      return this.data({ saasToken: jwt({ expiredDate: this.now / 1000 + 3600 }), cognitoToken: jwt({ sub: 'ap-southeast-1:test-identity' }), mqttEndpoint: 'sample-ats.iot.ap-southeast-1.amazonaws.com' });
+      return this.data({ saasToken: jwt({ expiredDate: this.now / 1000 + 3600 }), cognitoToken: jwt({ sub: 'ap-southeast-1:test-identity' }), mqttEndpoint: this.mqttEndpoint });
     }
     if (url.hostname.startsWith('cognito-identity.')) return this.ok({ Credentials: { AccessKeyId: 'test-access', SecretKey: 'test-secret', SessionToken: 'test-token', Expiration: this.now / 1000 + 120 } });
     if (url.pathname.endsWith('get_things')) {
