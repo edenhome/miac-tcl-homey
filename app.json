@@ -1,42 +1,132 @@
 {
   "id": "com.miac.tclhome",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
-  "platforms": ["local"],
-  "name": { "en": "TCL Home Aircon" },
-  "description": { "en": "A comfortable room, right on schedule." },
-  "category": ["climate"],
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "TCL Home Aircon"
+  },
+  "description": {
+    "en": "A comfortable room, right on schedule."
+  },
+  "category": [
+    "climate"
+  ],
   "brandColor": "#167A91",
-  "author": { "name": "M.I.A.C. Automation, Ltd." },
-  "contributors": { "developers": [{ "name": "András Nemes", "website": "https://github.com/nemesa" }] },
+  "author": {
+    "name": "Soeren Holm"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "András Nemes",
+        "website": "https://github.com/nemesa"
+      }
+    ]
+  },
   "support": "https://github.com/edenhome/miac-tcl-homey/issues",
   "permissions": [],
   "source": "https://github.com/edenhome/miac-tcl-homey",
-  "bugs": { "url": "https://github.com/edenhome/miac-tcl-homey/issues" },
-  "images": { "small": "/assets/images/small.png", "large": "/assets/images/large.png", "xlarge": "/assets/images/xlarge.png" },
+  "bugs": {
+    "url": "https://github.com/edenhome/miac-tcl-homey/issues"
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
   "drivers": [
     {
       "id": "aircon",
-      "name": { "en": "TCL Home Aircon" },
+      "name": {
+        "en": "TCL Home Aircon"
+      },
       "class": "airconditioning",
-      "platforms": ["local"],
-      "connectivity": ["cloud"],
-      "capabilities": ["onoff", "target_temperature", "measure_temperature"],
-      "capabilitiesOptions": { "target_temperature": { "min": 16, "max": 31, "step": 1, "decimals": 0 } },
-      "images": { "small": "/drivers/aircon/assets/images/small.png", "large": "/drivers/aircon/assets/images/large.png" },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 16,
+          "max": 31,
+          "step": 1,
+          "decimals": 0
+        }
+      },
+      "images": {
+        "small": "/drivers/aircon/assets/images/small.png",
+        "large": "/drivers/aircon/assets/images/large.png"
+      },
       "pair": [
-        { "id": "login", "template": "login_credentials", "options": { "title": { "en": "Sign in to TCL Home" }, "usernameLabel": { "en": "TCL Home email" } } },
-        { "id": "list", "template": "list_devices", "options": { "singular": false }, "navigation": { "prev": "login", "next": "add" } },
-        { "id": "add", "template": "add_devices" }
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Sign in to TCL Home"
+            },
+            "usernameLabel": {
+              "en": "TCL Home email"
+            }
+          }
+        },
+        {
+          "id": "list",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "prev": "login",
+            "next": "add"
+          }
+        },
+        {
+          "id": "add",
+          "template": "add_devices"
+        }
       ],
       "repair": [
-        { "id": "login", "template": "login_credentials", "options": { "title": { "en": "Reconnect TCL Home" } } },
-        { "id": "done", "template": "done" }
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Reconnect TCL Home"
+            }
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
       ],
       "settings": [
-        { "id": "poll_interval", "type": "number", "label": { "en": "Poll interval (seconds)" }, "value": 30, "min": 10, "max": 3600, "hint": { "en": "How often to read the aircon's reported cloud state. Default: 30 seconds." } }
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Poll interval (seconds)"
+          },
+          "value": 30,
+          "min": 10,
+          "max": 3600,
+          "hint": {
+            "en": "How often to read the aircon's reported cloud state. Default: 30 seconds."
+          }
+        }
       ]
     }
   ]

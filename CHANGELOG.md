@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Set the app developer name to Soeren Holm.
+
 ## 0.1.2
 
 - Prepare the first Homey App Store submission as TCL Home Aircon.
