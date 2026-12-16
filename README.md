@@ -46,6 +46,8 @@ Use your Homey account in the browser login, then select the intended Homey. Ins
 
 `npm run build` generates `.homeybuild/`. `npm run validate` runs Homey's publish-level validator. The checked-in images are generated from original SVG artwork; regenerate with `npm run assets`. The Homey CLI is development tooling, not a runtime dependency shipped with the app. The app itself uses Node's built-in HTTPS and cryptography modules.
 
+If a developer-app upload over Homey's cloud relay fails with HTTP 400 and `Unexpected end of form`, connect to the Homey's LAN or its VPN and retry using `npm run homey -- app install --discovery-strategies local`. A buffered upload also failed over the relay during initial installation testing. This is an installation connection issue; disabling TLS verification is not a remedy.
+
 ## Repair, account storage and privacy
 
 If credentials change, use the device's **Repair** flow to sign in again. Repair verifies that the selected aircon belongs to the newly authenticated account before rebinding it. Other devices retain their own account references.
