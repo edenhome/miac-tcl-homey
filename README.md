@@ -2,7 +2,7 @@
 
 An independent Homey SDK v3 app for TCL Home air conditioners. Sign in once during pairing, see the account's supported aircons, and select one or several to add. The app uses the TCL Home cloud protocol, with no MQTT broker or device IP configuration.
 
-**Experimental version 0.1.1.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. It has been installed on a real Self-Hosted Server running Homey 13.5.5; the app reports running, enabled and not crashed, with its aircon driver registered. Actual TCL pairing and device control on Homey remain under validation. It has not been approved or published in the Homey App Store.
+**Experimental version 0.1.1.** Targets Homey Pro, Pro mini and Self-Hosted Server, with Homey firmware 12 or newer. The app builds, passes Homey's publish-level manifest validation, and has 29 automated tests. Installation and driver startup have been verified on a real Self-Hosted Server running Homey 13.5.5. Following the endpoint-format fix, the user confirmed that all account aircons appeared, devices were added, and operation was working. It has not been approved or published in the Homey App Store.
 
 ## Pairing
 
@@ -60,6 +60,6 @@ Cancelled pairing discards unpersisted credentials. Removing the last device usi
 
 The tests use synthetic fixtures and a narrow mocked Homey SDK adapter; they never log into a real account or operate an aircon. Coverage includes AWS signatures independently checked against botocore, full TCL authentication/discovery/read/write payloads, token renewal, serialized shared sessions, mixed-account pairing, repair, offline states, lifecycle cleanup and reported-state command confirmation.
 
-The protocol was ported from the [MIAC Ignition TCL driver](https://github.com/edenhome/miac-tcl-ignition-driver), whose real-device connection and reads were validated separately. Homey installation and app/driver startup were subsequently verified on Self-Hosted Server 13.5.5 using a direct VPN/LAN connection. Next validation is actual multi-selection pairing, restart/reconnect, power/setpoint writes, and a multi-device soak test.
+The protocol was ported from the [MIAC Ignition TCL driver](https://github.com/edenhome/miac-tcl-ignition-driver), whose real-device connection and reads were validated separately. Homey installation and app/driver startup were subsequently verified on Self-Hosted Server 13.5.5 using a direct VPN/LAN connection. On 16 December 2026, the user confirmed successful account discovery, device pairing and operation with version 0.1.1. Restart/reconnect, detailed write-confirmation behavior and a multi-device soak test remain to be checked explicitly.
 
 This is a community project with no affiliation with TCL or Athom. Vendor cloud interfaces are undocumented and can change. MIT licensed; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
